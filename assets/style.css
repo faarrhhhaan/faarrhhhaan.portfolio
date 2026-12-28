@@ -559,41 +559,18 @@
   /* marquee speeds up slightly + tilts with scroll velocity (JS sets --mq) */
   .marquee-track{animation-duration:var(--mq,22s)}
 
-  /* swipe UI (mobile only) */
-  .swipe-ui{display:none}
-  @media(max-width:760px){
+  /* projects on phones: simple vertical stack, normal page scroll.
+     No horizontal swipe, no snap, no dots — every card full width. */
+  @media(max-width:768px){
     .proj-grid{
-      display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-      gap:14px;margin:34px -20px 0;padding:8px 20px 22px;
-      scroll-padding-left:20px;
-      scrollbar-width:none;-webkit-overflow-scrolling:touch;
-      overscroll-behavior-x:contain;
-      /* native swipe both ways: horizontal slides cards, vertical scrolls page */
-      touch-action:pan-x pan-y;
+      display:flex;flex-direction:column;gap:18px;margin-top:34px;
+      overflow:visible;
     }
-    .proj-grid::-webkit-scrollbar{display:none}
-    /* trailing spacer so the last card can snap fully into place */
-    .proj-grid::after{content:"";flex:0 0 max(0px,calc(18% - 30px))}
     .proj{
-      flex:0 0 84%;scroll-snap-align:start;padding:24px 22px;
-      touch-action:pan-x pan-y;will-change:auto;transform-style:flat;
+      width:100%;flex:none;padding:24px 22px;
+      touch-action:pan-y;will-change:auto;transform-style:flat;
     }
     .proj:hover{transform:none;box-shadow:none}
-    /* cards arrive with the swipe itself — no fade replay mid-gesture */
-    .proj.reveal.in{animation:none}
-    .swipe-ui{
-      display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:2px;
-    }
-    .swipe-hint{
-      font-family:"Space Mono",monospace;font-size:.7rem;letter-spacing:.14em;
-      text-transform:uppercase;color:var(--muted);
-    }
-    .swipe-dots{display:flex;gap:8px}
-    .swipe-dots i{
-      width:9px;height:9px;border-radius:99px;background:#2c2c36;
-      transition:width .3s,background .3s;
-    }
-    .swipe-dots i.on{width:28px;background:var(--pink)}
     /* roomier touch targets + tighter rhythm on phones */
     section{padding:64px 0 6px}
     .btn{padding:16px 22px;min-height:52px}
@@ -602,6 +579,13 @@
     .chip{padding:9px 14px}
     .card,.skill-card{padding:24px 22px}
     .win{padding:22px}
+    .win .when{grid-column:2}
+    /* top bar: keep logo + hire pill inside 360px */
+    .nav-in{padding:8px 8px 8px 16px;gap:10px}
+    .logo{font-size:1.2rem}
+    .hire{font-size:.72rem;padding:10px 14px}
+    /* CRT must fit the stage, not the viewport */
+    .crt-wrap{width:100%}
     body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
 

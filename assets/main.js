@@ -143,11 +143,9 @@
     if (!reduced) document.querySelectorAll("[data-tilt]").forEach(function (el) {
       var max = parseFloat(el.getAttribute("data-tilt")) || 6;
       var base = el.classList.contains("photo-card") ? "rotate(3deg) " : "";
-      /* project cards sit in a swipe carousel on phones — pan-y alone would
-         block the browser from ever scrolling it horizontally */
-      el.style.touchAction = el.classList.contains("proj") ? "pan-x pan-y" : "pan-y";
+      el.style.touchAction = "pan-y";
       el.addEventListener("pointermove", function (e) {
-        if (el.classList.contains("proj") && innerWidth <= 760) return; /* swipe wins */
+        if (el.classList.contains("proj") && innerWidth <= 768) return; /* plain scroll on phones */
         var r = el.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5;
         var py = (e.clientY - r.top) / r.height - 0.5;
@@ -171,31 +169,6 @@
         var px = e.clientX / innerWidth - 0.5, py = e.clientY / innerHeight - 0.5;
         title.style.transform = "perspective(900px) rotateY(" + px * 7 + "deg) rotateX(" + -py * 5 + "deg)";
       });
-    }
-
-    /* swipeable projects: dots track the snapped card */
-    var grid = document.getElementById("projGrid");
-    var dotsBox = document.getElementById("swipeDots");
-    if (grid && dotsBox) {
-      var cards = Array.prototype.slice.call(grid.children);
-      cards.forEach(function (_, i) {
-        var d = document.createElement("i");
-        if (i === 0) d.className = "on";
-        dotsBox.appendChild(d);
-      });
-      var dots = Array.prototype.slice.call(dotsBox.children), sTick = false;
-      grid.addEventListener("scroll", function () {
-        if (sTick) return; sTick = true;
-        requestAnimationFrame(function () {
-          var mid = grid.scrollLeft + grid.clientWidth / 2, best = 0, bd = 1e9;
-          cards.forEach(function (c, i) {
-            var d = Math.abs((c.offsetLeft - grid.offsetLeft) + c.offsetWidth / 2 - mid);
-            if (d < bd) { bd = d; best = i; }
-          });
-          dots.forEach(function (d, i) { d.className = i === best ? "on" : ""; });
-          sTick = false;
-        });
-      }, { passive: true });
     }
 
     /* bottom nav active state */
