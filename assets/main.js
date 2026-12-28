@@ -143,7 +143,9 @@
     if (!reduced) document.querySelectorAll("[data-tilt]").forEach(function (el) {
       var max = parseFloat(el.getAttribute("data-tilt")) || 6;
       var base = el.classList.contains("photo-card") ? "rotate(3deg) " : "";
-      el.style.touchAction = "pan-y";
+      /* project cards sit in a swipe carousel on phones — pan-y alone would
+         block the browser from ever scrolling it horizontally */
+      el.style.touchAction = el.classList.contains("proj") ? "pan-x pan-y" : "pan-y";
       el.addEventListener("pointermove", function (e) {
         if (el.classList.contains("proj") && innerWidth <= 760) return; /* swipe wins */
         var r = el.getBoundingClientRect();
@@ -187,7 +189,7 @@
         requestAnimationFrame(function () {
           var mid = grid.scrollLeft + grid.clientWidth / 2, best = 0, bd = 1e9;
           cards.forEach(function (c, i) {
-            var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+            var d = Math.abs((c.offsetLeft - grid.offsetLeft) + c.offsetWidth / 2 - mid);
             if (d < bd) { bd = d; best = i; }
           });
           dots.forEach(function (d, i) { d.className = i === best ? "on" : ""; });
